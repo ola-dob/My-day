@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Present Simple и распорядок дня — Интерактивный урок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven adapted to soft blue / white + green rule accent) */
+      --background: #f3f7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #e4f1e8;
+      --surface-container-high: #dde8f2;
+
+      /* Ink */
+      --on-surface: #1e2933;
+      --on-surface-variant: #4f606e;
+
+      /* Rules */
+      --outline: #b6c6d4;
+      --outline-variant: #d8e2ec;
+
+      /* Accents */
+      --primary: #2d5f85;
+      --on-primary: #ffffff;
+      --primary-container: #e2edf6;
+      --on-primary-container: #1d4463;
+      --secondary: #266441;
+      --tertiary: #3a8359;
+      --error: #b3392e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #266441;
+      --warning: #946200;
+      --focus: #2d5f85;
+
+      /* Data series */
+      --data-1: #2d5f85;
+      --data-2: #3a8359;
+      --data-3: #b87333;
+      --data-4: #6b7b8c;
+      --data-context: #c5d1dc;
+
+      /* Fonts */
+      --font-headline: 'Outfit', 'Noto Sans', sans-serif;
+      --font-body: 'Noto Sans', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', 'Noto Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --rule-accent: 4px solid var(--tertiary);
+      --elevation: none;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.3rem + 3vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline b, .headline strong { font-weight: 600; }
+    h1.headline { font-size: var(--display-size); }
+    h2.headline { font-size: var(--headline-size); }
+    h3.headline { font-size: var(--subhead-size); font-weight: 500; }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Top lesson bar */
+    .lesson-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover { background: var(--surface-container-high); }
+
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 160px;
+      height: 8px;
+      background: var(--primary-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Panels and containers */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+    .rule-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-left: var(--rule-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .rule-panel h3, .rule-panel strong { color: var(--secondary); }
+
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Grids */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Illustration frame */
+    .illus-frame {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .illus-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .illus-caption {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-green {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-green:hover { background: var(--tertiary); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .input-text, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input { padding-right: var(--space-xl); }
+    .textarea-input { min-height: 88px; resize: vertical; }
+    .input-text:focus, .select-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .input-inline {
+      display: inline-block;
+      width: 145px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 var(--space-xs);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .input-inline.is-correct, .input-text.is-correct {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .input-inline.is-error, .input-text.is-error {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag-blue {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Warm-up Cards */
+    .scene-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .scene-card:hover { background: var(--surface-container-high); }
+    .scene-card.is-selected { box-shadow: 0 0 0 3px var(--primary); }
+    .scene-card.is-matched { box-shadow: 0 0 0 2px var(--secondary); background: var(--surface-container); }
+    .scene-card svg { width: 100%; height: auto; display: block; }
+    .scene-meta {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .word-chip.is-used {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    /* Pronoun Sorter */
+    .drop-bucket {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .pronoun-btn {
+      min-height: 44px;
+      min-width: 58px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .pronoun-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tables */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+    .clean-table th, .clean-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    .clean-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: var(--primary-container);
+    }
+    .clean-table tr:hover td { background: var(--surface-container-high); }
+
+    /* Feedback banner */
+    .feedback-msg {
+      min-height: 1.5em;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: var(--space-sm);
+    }
+    .feedback-msg.ok { color: var(--positive); }
+    .feedback-msg.err { color: var(--error); }
+    .feedback-msg.info { color: var(--primary); }
+
+    /* Clickable Tom text words */
+    .story-box {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .story-word {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .story-word:hover { background: var(--primary-container); }
+    .story-word.found-verb {
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .story-word.found-adv {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .story-word.wrong-word {
+      background: color-mix(in srgb, var(--error) 12%, var(--surface-container-low));
+    }
+
+    /* Mistake finder rows */
+    .mistake-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+
+    /* Pinned reference bar / modal-free inline drawer */
+    .floating-memo-btn {
+      position: fixed;
+      right: var(--space-lg);
+      bottom: var(--space-lg);
+      z-index: 40;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .floating-memo-btn:hover { background: var(--tertiary); }
+    .memo-drawer {
+      position: fixed;
+      right: var(--space-lg);
+      bottom: calc(var(--space-lg) + 56px);
+      z-index: 40;
+      width: min(440px, calc(100vw - 2rem));
+      max-height: 75vh;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+    }
+    .memo-drawer.is-open { display: block; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .split-hero, .split-asymmetric, .two-col, .mistake-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .floating-memo-btn { right: var(--space-sm); bottom: var(--space-sm); }
+      .memo-drawer { right: var(--space-sm); bottom: calc(var(--space-sm) + 56px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared realistic SVG gradients & lighting definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#cfe4f5"/>
+        <stop offset="65%" stop-color="#e8f3fb"/>
+        <stop offset="100%" stop-color="#f7fbfe"/>
+      </linearGradient>
+      <linearGradient id="skyEvening" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2b425c"/>
+        <stop offset="60%" stop-color="#4e6d8a"/>
+        <stop offset="100%" stop-color="#9cb3c9"/>
+      </linearGradient>
+      <linearGradient id="woodOak" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#dfb88e"/>
+        <stop offset="50%" stop-color="#cfa273"/>
+        <stop offset="100%" stop-color="#b98756"/>
+      </linearGradient>
+      <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8b5e3c"/>
+        <stop offset="100%" stop-color="#613f26"/>
+      </linearGradient>
+      <linearGradient id="skinWarm" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f6cfb2"/>
+        <stop offset="100%" stop-color="#dfa581"/>
+      </linearGradient>
+      <linearGradient id="blueSweater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a7fa8"/>
+        <stop offset="100%" stop-color="#2b5577"/>
+      </linearGradient>
+      <linearGradient id="greenJacket" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a8a63"/>
+        <stop offset="100%" stop-color="#2b5e40"/>
+      </linearGradient>
+      <linearGradient id="paperSheet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#eef3f7"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="75%" cy="20%" r="55%">
+        <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#fff8dc" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="lampGlow" cx="50%" cy="35%" r="55%">
+        <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1e2933" flood-opacity="0.16"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="page-grid">
+
+    <!-- HEADER & PROGRESS -->
+    <header class="lesson-header">
+      <div>
+        <span class="label">Урок английского языка • Занятие 18.12</span>
+        <div class="progress-strip" style="margin-top: var(--space-xs);">
+          <div class="progress-track" aria-label="Прогресс по заданиям">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="label" id="progress-text">Выполнено: 0 из 8 блоков</span>
+        </div>
+      </div>
+      <nav class="lesson-nav" aria-label="Навигация по разделам урока">
+        <a class="nav-pill" href="#sec-warmup">Разминка</a>
+        <a class="nav-pill" href="#sec-grammar">Грамматика</a>
+        <a class="nav-pill" href="#sec-summary">Памятка</a>
+        <a class="nav-pill" href="#sec-reading">Текст о Томе</a>
+        <a class="nav-pill" href="#sec-practice">Практика</a>
+        <a class="nav-pill" href="#sec-speaking">Мой день</a>
+      </nav>
+    </header>
+
+    <!-- SLIDE 1: TITLE & GOALS -->
+    <section class="section split-hero reveal is-visible" id="sec-intro">
+      <div style="display:grid; gap:var(--space-md);">
+        <span class="tag">Спокойный урок • Без оценок</span>
+        <h1 class="headline"><strong>Present Simple</strong> и распорядок дня</h1>
+        <p class="prose">
+          Сегодня мы научимся рассказывать о привычных делах и расписании на английском языке.
+          Ошибаться — это абсолютно нормально: каждый шаг можно проверять в своём темпе.
+        </p>
+        <div class="rule-panel">
+          <span class="label" style="color:var(--secondary);">План на сегодня (Today we will):</span>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem;">
+            <li>Познакомимся с настоящим простым временем — <strong>Present Simple</strong></li>
+            <li>Научимся говорить о распорядке дня — <em>daily routines</em></li>
+            <li>Прочитаем короткую историю про Тома и найдём ключевые слова</li>
+            <li>Составим собственный рассказ: <em>Tell about your day</em></li>
+          </ul>
+          <p class="caption-sage">No marks today. Mistakes are okay.</p>
+        </div>
+        <div class="btn-row">
+          <a href="#sec-warmup" class="btn btn-primary" style="text-decoration:none;">Начать с разминки</a>
+          <button type="button" class="btn" onclick="toggleMemo()">Открыть памятку правил</button>
+        </div>
+      </div>
+
+      <!-- Realistic Illustration 1: Calm Study Desk -->
+      <figure class="illus-frame" style="margin:0;">
+        <svg viewBox="0 0 480 340" aria-hidden="true">
+          <rect width="480" height="340" fill="url(#skyDay)"/>
+          <!-- Window light & soft curtains -->
+          <rect x="0" y="0" width="210" height="220" fill="#eef6fc" opacity="0.7"/>
+          <rect x="198" y="0" width="12" height="220" fill="#ffffff" opacity="0.8"/>
+          <rect x="0" y="130" width="210" height="10" fill="#ffffff" opacity="0.8"/>
+          <rect width="480" height="340" fill="url(#sunGlow)"/>
+          <!-- Desk surface -->
+          <polygon points="0,210 480,190 480,340 0,340" fill="url(#woodOak)"/>
+          <line x1="0" y1="210" x2="480" y2="190" stroke="#a67749" stroke-width="2"/>
+          <!-- Alarm Clock (7:00) -->
+          <g filter="url(#softShadow)" transform="translate(72,112)">
+            <circle cx="52" cy="56" r="44" fill="#3a6b8c"/>
+            <circle cx="52" cy="56" r="38" fill="#ffffff"/>
+            <circle cx="20" cy="18" r="14" fill="#4f88ad"/>
+            <circle cx="84" cy="18" r="14" fill="#4f88ad"/>
+            <path d="M26,96 L18,108 M78,96 L86,108" stroke="#264b63" stroke-width="6" stroke-linecap="round"/>
+            <!-- Clock ticks & hands (7:00) -->
+            <line x1="52" y1="24" x2="52" y2="29" stroke="#2d5f85" stroke-width="2.5"/>
+            <line x1="52" y1="83" x2="52" y2="88" stroke="#2d5f85" stroke-width="2.5"/>
+            <line x1="20" y1="56" x2="25" y2="56" stroke="#2d5f85" stroke-width="2.5"/>
+            <line x1="79" y1="56" x2="84" y2="56" stroke="#2d5f85" stroke-width="2.5"/>
+            <line x1="52" y1="56" x2="52" y2="30" stroke="#1e2933" stroke-width="3" stroke-linecap="round"/>
+            <line x1="52" y1="56" x2="36" y2="70" stroke="#266441" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="52" cy="56" r="4" fill="#2d5f85"/>
+          </g>
+          <!-- Open Notebook -->
+          <g filter="url(#softShadow)" transform="translate(178,195) rotate(-4)">
+            <rect x="0" y="0" width="190" height="118" rx="6" fill="#2d5f85"/>
+            <rect x="6" y="4" width="88" height="110" rx="3" fill="url(#paperSheet)"/>
+            <rect x="96" y="4" width="88" height="110" rx="3" fill="#ffffff"/>
+            <line x1="95" y1="4" x2="95" y2="114" stroke="#b6c6d4" stroke-width="2"/>
+            <!-- Notebook lines -->
+            <g stroke="#d8e2ec" stroke-width="1.2">
+              <line x1="16" y1="24" x2="84" y2="24"/><line x1="16" y1="40" x2="84" y2="40"/>
+              <line x1="16" y1="56" x2="84" y2="56"/><line x1="16" y1="72" x2="84" y2="72"/>
+              <line x1="16" y1="88" x2="84" y2="88"/>
+              <line x1="106" y1="24" x2="174" y2="24"/><line x1="106" y1="40" x2="174" y2="40"/>
+              <line x1="106" y1="56" x2="174" y2="56"/><line x1="106" y1="72" x2="174" y2="72"/>
+            </g>
+            <!-- Green pen resting on page -->
+            <rect x="115" y="18" width="9" height="82" rx="4" transform="rotate(24 120 60)" fill="#266441"/>
+            <polygon points="104,96 112,99 101,106" fill="#1e2933"/>
+          </g>
+          <!-- Warm Ceramic Cup of Tea -->
+          <g filter="url(#softShadow)" transform="translate(362,155)">
+            <ellipse cx="42" cy="88" rx="42" ry="12" fill="#e5edf5"/>
+            <path d="M12,30 L72,30 L64,84 C63,90 21,90 20,84 Z" fill="#ffffff"/>
+            <path d="M71,40 C88,40 88,68 68,68" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="42" cy="30" rx="30" ry="8" fill="#d99a4e"/>
+            <path d="M32,16 Q26,6 34,-4 M48,14 Q54,4 46,-6" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <figcaption class="illus-caption">Утренний рабочий стол: будильник на 7:00, открытая тетрадь и тёплый чай.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SLIDE 2: WARM-UP PICTURE NAMING -->
+    <section class="section reveal" id="sec-warmup">
+      <div class="section-head">
+        <span class="label">Этап 1 • Разминка (Warm-up)</span>
+        <h2 class="headline"><strong>Назови действие</strong> по иллюстрации</h2>
+        <p class="prose">
+          Посмотри на шесть сцен из повседневного дня. Сначала выбери иллюстрацию, затем нажми на подходящую английскую фразу из рамки ниже.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="label" id="warmup-status">Выбери картинку и подбери к ней фразу (найдено: 0 из 6)</span>
+          <button type="button" class="btn" onclick="resetWarmup()">Начать заново</button>
+        </div>
+
+        <div class="card-grid" id="warmup-grid">
+          <!-- Scene 1: get up -->
+          <button type="button" class="scene-card" data-scene="get up" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="url(#skyDay)"/>
+              <rect x="20" y="95" width="240" height="70" fill="#eef3f7"/>
+              <!-- Bed & morning window -->
+              <rect x="175" y="15" width="85" height="70" rx="4" fill="#ffffff" stroke="#b6c6d4" stroke-width="2"/>
+              <rect x="180" y="20" width="75" height="60" fill="url(#sunGlow)"/>
+              <rect x="25" y="102" width="170" height="45" rx="6" fill="#4f88ad"/>
+              <rect x="25" y="75" width="16" height="72" rx="4" fill="url(#woodDark)"/>
+              <rect x="38" y="92" width="52" height="18" rx="8" fill="#ffffff"/>
+              <!-- Person sitting up stretching -->
+              <circle cx="110" cy="64" r="16" fill="url(#skinWarm)"/>
+              <path d="M95,58 C97,46 123,46 125,58 Z" fill="#3a2c22"/>
+              <path d="M94,82 L126,82 L134,116 L88,116 Z" fill="url(#blueSweater)"/>
+              <path d="M94,85 L72,56 M126,85 L146,54" stroke="url(#skinWarm)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M88,112 L195,112 L195,142 L70,142 Z" fill="#7aa6c4"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 1 • Пробуждение</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+
+          <!-- Scene 2: have breakfast -->
+          <button type="button" class="scene-card" data-scene="have breakfast" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="#f7fafe"/>
+              <rect x="0" y="108" width="280" height="57" fill="url(#woodOak)"/>
+              <!-- Person eating breakfast -->
+              <circle cx="140" cy="54" r="18" fill="url(#skinWarm)"/>
+              <path d="M122,48 C124,33 156,33 158,48 Z" fill="#593e2b"/>
+              <path d="M114,76 L166,76 L176,112 L104,112 Z" fill="url(#greenJacket)"/>
+              <!-- Plate, eggs, juice -->
+              <ellipse cx="140" cy="130" rx="44" ry="12" fill="#ffffff" stroke="#b6c6d4" stroke-width="2"/>
+              <circle cx="132" cy="128" r="8" fill="#ffd15c"/>
+              <circle cx="148" cy="131" r="6" fill="#e67e22"/>
+              <rect x="202" y="96" width="22" height="34" rx="4" fill="#f5a623" opacity="0.85"/>
+              <rect x="64" y="106" width="24" height="24" rx="5" fill="#ffffff"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 2 • Завтрак</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+
+          <!-- Scene 3: go to school -->
+          <button type="button" class="scene-card" data-scene="go to school" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="url(#skyDay)"/>
+              <rect x="0" y="122" width="280" height="43" fill="#c7d5e0"/>
+              <!-- School building in background -->
+              <rect x="168" y="45" width="95" height="78" fill="#e4dcd0"/>
+              <polygon points="162,45 215,20 268,45" fill="#9c5a4c"/>
+              <rect x="205" y="88" width="22" height="35" fill="#5b3e31"/>
+              <rect x="178" y="60" width="16" height="18" fill="#a8cce6"/>
+              <rect x="236" y="60" width="16" height="18" fill="#a8cce6"/>
+              <!-- Student walking with backpack -->
+              <circle cx="96" cy="48" r="14" fill="url(#skinWarm)"/>
+              <path d="M82,44 C84,32 108,32 110,44 Z" fill="#2c221e"/>
+              <rect x="68" y="65" width="20" height="36" rx="6" fill="#266441"/>
+              <path d="M84,64 L108,64 L112,102 L82,102 Z" fill="url(#blueSweater)"/>
+              <path d="M88,102 L76,136 M104,102 L118,136" stroke="#2c3e50" stroke-width="9" stroke-linecap="round"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 3 • По пути в школу</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+
+          <!-- Scene 4: do homework -->
+          <button type="button" class="scene-card" data-scene="do homework" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="#eef4f9"/>
+              <rect x="0" y="106" width="280" height="59" fill="url(#woodOak)"/>
+              <!-- Desk lamp -->
+              <path d="M40,108 L40,56 L66,46" fill="none" stroke="#3a6b8c" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="58,40 86,52 72,62 52,50" fill="#2d5f85"/>
+              <polygon points="62,56 115,106 38,106" fill="url(#lampGlow)"/>
+              <!-- Student writing in notebook -->
+              <circle cx="165" cy="52" r="16" fill="url(#skinWarm)"/>
+              <path d="M150,46 C152,34 178,34 180,46 Z" fill="#4e3728"/>
+              <path d="M142,72 L188,72 L196,108 L134,108 Z" fill="url(#blueSweater)"/>
+              <rect x="96" y="110" width="96" height="40" rx="3" fill="#ffffff" stroke="#b6c6d4" stroke-width="1.5"/>
+              <line x1="144" y1="110" x2="144" y2="150" stroke="#d8e2ec" stroke-width="1.5"/>
+              <path d="M178,86 L154,124" stroke="url(#skinWarm)" stroke-width="8" stroke-linecap="round"/>
+              <line x1="154" y1="124" x2="140" y2="132" stroke="#266441" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 4 • Уроки за столом</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+
+          <!-- Scene 5: watch TV -->
+          <button type="button" class="scene-card" data-scene="watch TV" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="url(#skyEvening)"/>
+              <!-- Sofa & TV glow -->
+              <rect x="165" y="42" width="92" height="60" rx="5" fill="#1e2933"/>
+              <rect x="171" y="48" width="80" height="48" rx="2" fill="#82c2e6"/>
+              <rect x="206" y="102" width="10" height="16" fill="#2b3a47"/>
+              <rect x="190" y="116" width="42" height="6" rx="3" fill="#2b3a47"/>
+              <!-- Person relaxing on sofa -->
+              <rect x="22" y="88" width="110" height="58" rx="10" fill="#4e7999"/>
+              <circle cx="68" cy="64" r="15" fill="url(#skinWarm)"/>
+              <path d="M54,59 C56,47 80,47 82,59 Z" fill="#3a2c22"/>
+              <path d="M52,82 L86,82 L94,118 L46,118 Z" fill="url(#greenJacket)"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 5 • Вечерний отдых</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+
+          <!-- Scene 6: go to bed -->
+          <button type="button" class="scene-card" data-scene="go to bed" onclick="selectScene(this)">
+            <svg viewBox="0 0 280 165" aria-hidden="true">
+              <rect width="280" height="165" fill="#25394f"/>
+              <!-- Moon in window -->
+              <rect x="188" y="16" width="72" height="64" rx="4" fill="#182636" stroke="#4e6d8a" stroke-width="2"/>
+              <circle cx="222" cy="44" r="13" fill="#f7e39c"/>
+              <circle cx="228" cy="40" r="11" fill="#182636"/>
+              <!-- Bed & sleeping person -->
+              <rect x="20" y="96" width="210" height="50" rx="6" fill="#3a5e7d"/>
+              <rect x="20" y="72" width="16" height="74" rx="4" fill="url(#woodDark)"/>
+              <rect x="38" y="86" width="46" height="18" rx="8" fill="#e8eff5"/>
+              <circle cx="62" cy="84" r="13" fill="url(#skinWarm)"/>
+              <path d="M50,80 C52,70 72,70 74,80 Z" fill="#3b2b20"/>
+              <path d="M75,88 L225,94 L225,134 L70,134 Z" fill="#5e8fb3"/>
+            </svg>
+            <div class="scene-meta">
+              <span class="label">Сцена 6 • Сон</span>
+              <span class="tag tag-blue" data-badge>Выбрать</span>
+            </div>
+          </button>
+        </div>
+
+        <div style="margin-top:var(--space-lg);">
+          <span class="label">Слова для выбора (Words):</span>
+          <div class="word-bank" id="warmup-words">
+            <button type="button" class="word-chip" data-word="get up" onclick="chooseWord(this)">get up</button>
+            <button type="button" class="word-chip" data-word="have breakfast" onclick="chooseWord(this)">have breakfast</button>
+            <button type="button" class="word-chip" data-word="go to school" onclick="chooseWord(this)">go to school</button>
+            <button type="button" class="word-chip" data-word="do homework" onclick="chooseWord(this)">do homework</button>
+            <button type="button" class="word-chip" data-word="watch TV" onclick="chooseWord(this)">watch TV</button>
+            <button type="button" class="word-chip" data-word="go to bed" onclick="chooseWord(this)">go to bed</button>
+          </div>
+          <p class="feedback-msg info" id="warmup-feedback">Нажми на любую картинку сверху, чтобы подобрать для неё выражение.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: GRAMMAR - WHO DOES IT? -->
+    <section class="section reveal" id="sec-grammar">
+      <div class="section-head">
+        <span class="label">Этап 2 • Грамматика: Кто выполняет действие?</span>
+        <h2 class="headline">Две группы местоимений: <strong>без -s</strong> и <strong>с -s</strong></h2>
+        <p class="prose">
+          В настоящем простом времени форма глагола зависит от того, кто совершает действие. Раздели все местоимения на две группы.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <div>
+            <span class="label">1. Нажми на местоимение, затем на нужную группу:</span>
+            <div class="btn-row" id="pronoun-pool" style="margin-top:var(--space-sm);">
+              <button type="button" class="pronoun-btn" data-pronoun="I" onclick="selectPronoun(this)">I</button>
+              <button type="button" class="pronoun-btn" data-pronoun="he" onclick="selectPronoun(this)">he</button>
+              <button type="button" class="pronoun-btn" data-pronoun="she" onclick="selectPronoun(this)">she</button>
+              <button type="button" class="pronoun-btn" data-pronoun="you" onclick="selectPronoun(this)">you</button>
+              <button type="button" class="pronoun-btn" data-pronoun="it" onclick="selectPronoun(this)">it</button>
+              <button type="button" class="pronoun-btn" data-pronoun="we" onclick="selectPronoun(this)">we</button>
+              <button type="button" class="pronoun-btn" data-pronoun="they" onclick="selectPronoun(this)">they</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="drop-bucket" onclick="placePronoun(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')placePronoun(1)">
+              <span class="label" style="color:var(--primary);">Группа 1 • verb (без -s)</span>
+              <span style="font-size:0.9rem; color:var(--on-surface-variant);">Например: I get up. They go.</span>
+              <div class="bucket-items" id="bucket-1"></div>
+            </div>
+            <div class="drop-bucket" onclick="placePronoun(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')placePronoun(2)">
+              <span class="label" style="color:var(--secondary);">Группа 2 • verb + -s / -es</span>
+              <span style="font-size:0.9rem; color:var(--on-surface-variant);">Например: He gets up. She goes.</span>
+              <div class="bucket-items" id="bucket-2"></div>
+            </div>
+          </div>
+          <p class="feedback-msg info" id="pronoun-feedback">Выбери местоимение сверху и кликни по одной из двух карточек-групп.</p>
+
+          <div class="rule-panel">
+            <strong>Правило:</strong>
+            <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem;">
+              <li><strong>Группа 1</strong> (<em>I, you, we, they</em>) → глагол без <strong>-s</strong>: <em>I get up. They go.</em></li>
+              <li><strong>Группа 2</strong> (<em>he, she, it</em>) → глагол с окончанием <strong>-s / -es</strong>: <em>He gets up. She goes.</em></li>
+            </ul>
+          </div>
+
+          <!-- Quick check from Slide 3 -->
+          <div style="border-top:var(--hairline); padding-top:var(--space-md);">
+            <span class="label">Мини-проверка: выбери правильную форму глагола</span>
+            <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="g1-q1">1. I ___ (get) up.</label>
+                <select class="select-input" id="g1-q1">
+                  <option value="">Выбери форму…</option>
+                  <option value="get">get</option>
+                  <option value="gets">gets</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="g1-q2">2. He ___ (get) up.</label>
+                <select class="select-input" id="g1-q2">
+                  <option value="">Выбери форму…</option>
+                  <option value="get">get</option>
+                  <option value="gets">gets</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="g1-q3">3. They ___ (go).</label>
+                <select class="select-input" id="g1-q3">
+                  <option value="">Выбери форму…</option>
+                  <option value="go">go</option>
+                  <option value="goes">goes</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="g1-q4">4. She ___ (go).</label>
+                <select class="select-input" id="g1-q4">
+                  <option value="">Выбери форму…</option>
+                  <option value="go">go</option>
+                  <option value="goes">goes</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="checkGroup1()">Проверить ответы</button>
+            </div>
+            <p class="feedback-msg" id="g1-feedback"></p>
+          </div>
+        </div>
+
+        <!-- Realistic Illustration 3: Two people with notebook -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 420 340" aria-hidden="true">
+            <rect width="420" height="340" fill="#eef4fa"/>
+            <!-- Soft window frame -->
+            <rect x="24" y="20" width="372" height="190" rx="8" fill="#dfecf7"/>
+            <!-- Table -->
+            <polygon points="0,225 420,225 420,340 0,340" fill="url(#woodOak)"/>
+            <!-- Student (left) -->
+            <g transform="translate(80,68)">
+              <circle cx="48" cy="40" r="24" fill="url(#skinWarm)"/>
+              <path d="M24,35 C27,12 69,12 72,35 C65,24 31,24 24,35 Z" fill="#3b2b20"/>
+              <path d="M12,74 L84,74 L94,160 L4,160 Z" fill="url(#blueSweater)"/>
+            </g>
+            <!-- Adult / Mentor (right) -->
+            <g transform="translate(230,48)">
+              <circle cx="52" cy="42" r="25" fill="url(#skinWarm)"/>
+              <path d="M27,36 C30,10 74,10 77,36 C68,22 36,22 27,36 Z" fill="#5b4636"/>
+              <path d="M12,78 L92,78 L104,180 L2,180 Z" fill="url(#greenJacket)"/>
+            </g>
+            <!-- Open Notebook between them -->
+            <g filter="url(#softShadow)" transform="translate(142,240)">
+              <rect x="0" y="0" width="136" height="72" rx="4" fill="#ffffff"/>
+              <line x1="68" y1="0" x2="68" y2="72" stroke="#b6c6d4" stroke-width="2"/>
+              <text x="16" y="28" font-family="Outfit, sans-serif" font-size="13" fill="#2d5f85" font-weight="600">I / we</text>
+              <text x="80" y="28" font-family="Outfit, sans-serif" font-size="13" fill="#266441" font-weight="600">he / she</text>
+              <line x1="14" y1="44" x2="54" y2="44" stroke="#d8e2ec" stroke-width="2"/>
+              <line x1="78" y1="44" x2="120" y2="44" stroke="#d8e2ec" stroke-width="2"/>
+            </g>
+          </svg>
+          <figcaption class="illus-caption">Ученик и наставник разбирают местоимения за одним столом.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: THREE STEPS -->
+    <section class="section reveal" id="sec-steps">
+      <div class="section-head">
+        <span class="label">Этап 3 • Алгоритм (Three Steps)</span>
+        <h2 class="headline">Собираем предложение за <strong>три шага</strong></h2>
+        <p class="prose">
+          Чтобы не запутаться, двигайся по лестнице: 1. Кто? → 2. Глагол → 3. Время. Попробуй собрать пример в конструкторе, а затем составь три предложения самостоятельно.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Realistic Illustration 4: 3 Steps Staircase -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <rect width="400" height="320" fill="url(#skyDay)"/>
+            <!-- Soft green foliage behind stairs -->
+            <circle cx="320" cy="80" r="65" fill="#c6e0cf"/>
+            <circle cx="360" cy="110" r="48" fill="#a8d1b7"/>
+            <!-- Step 1 -->
+            <g filter="url(#softShadow)">
+              <polygon points="30,240 165,240 185,215 50,215" fill="#ffffff"/>
+              <rect x="30" y="240" width="135" height="50" fill="#d9e5f0"/>
+              <circle cx="62" cy="265" r="15" fill="#2d5f85"/>
+              <text x="62" y="270" text-anchor="middle" fill="#ffffff" font-family="Outfit,sans-serif" font-weight="600" font-size="16">1</text>
+              <text x="90" y="270" fill="#1e2933" font-family="Outfit,sans-serif" font-weight="500" font-size="15">Who?</text>
+            </g>
+            <!-- Step 2 -->
+            <g filter="url(#softShadow)">
+              <polygon points="115,175 265,175 285,150 135,150" fill="#ffffff"/>
+              <rect x="115" y="175" width="150" height="45" fill="#cde3d5"/>
+              <circle cx="147" cy="197" r="15" fill="#266441"/>
+              <text x="147" y="202" text-anchor="middle" fill="#ffffff" font-family="Outfit,sans-serif" font-weight="600" font-size="16">2</text>
+              <text x="174" y="202" fill="#1e2933" font-family="Outfit,sans-serif" font-weight="500" font-size="15">Verb (+s)</text>
+            </g>
+            <!-- Step 3 -->
+            <g filter="url(#softShadow)">
+              <polygon points="210,110 365,110 385,85 230,85" fill="#ffffff"/>
+              <rect x="210" y="110" width="155" height="45" fill="#e2edf6"/>
+              <circle cx="242" cy="132" r="15" fill="#2d5f85"/>
+              <text x="242" y="137" text-anchor="middle" fill="#ffffff" font-family="Outfit,sans-serif" font-weight="600" font-size="16">3</text>
+              <text x="268" y="137" fill="#1e2933" font-family="Outfit,sans-serif" font-weight="500" font-size="15">Time</text>
+            </g>
+          </svg>
+          <figcaption class="illus-caption">Три ступени предложения: 1. Подлежащее → 2. Глагол → 3. Время.</figcaption>
+        </figure>
+
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <div class="rule-panel">
+            <strong>Пример:</strong> Who? → <em>He</em> • Verb → <em>get + s = gets</em> • Time → <em>at 7 am</em><br>
+            Итог: <strong>He gets up at 7 am.</strong>
+          </div>
+
+          <!-- Interactive 3-step sentence sandbox -->
+          <div>
+            <span class="label">Интерактивный конструктор предложения</span>
+            <div class="card-grid" style="grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="step-who">Шаг 1: Кто?</label>
+                <select class="select-input" id="step-who" onchange="updateStepBuilder()">
+                  <option value="I">I</option>
+                  <option value="You">You</option>
+                  <option value="We">We</option>
+                  <option value="They">They</option>
+                  <option value="He" selected>He</option>
+                  <option value="She">She</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="step-verb">Шаг 2: Действие</label>
+                <select class="select-input" id="step-verb" onchange="updateStepBuilder()">
+                  <option value="get up">get up</option>
+                  <option value="have breakfast">have breakfast</option>
+                  <option value="go to school">go to school</option>
+                  <option value="watch TV">watch TV</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="step-time">Шаг 3: Когда?</label>
+                <select class="select-input" id="step-time" onchange="updateStepBuilder()">
+                  <option value="at 7 am">at 7 am</option>
+                  <option value="in the morning">in the morning</option>
+                  <option value="every day">every day</option>
+                  <option value="in the evening">in the evening</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:var(--space-sm); background:var(--primary-container); border-color:var(--primary);">
+              <span class="label" style="color:var(--on-primary-container);">Готовое предложение:</span>
+              <div id="builder-output" style="font-size:1.25rem; font-weight:600; color:var(--on-primary-container); margin-top:2px;">
+                He gets up at 7 am.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 practice prompts from Slide 4 -->
+          <div style="border-top:var(--hairline); padding-top:var(--space-md);">
+            <span class="label">Составь 3 предложения по образцу (используй слова в скобках):</span>
+            <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="s4-q1">1. She / have breakfast / at 8 am.</label>
+                <input class="input-text" type="text" id="s4-q1" placeholder="Напиши полное предложение на английском…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s4-q2">2. They / go to school / every day.</label>
+                <input class="input-text" type="text" id="s4-q2" placeholder="Напиши полное предложение на английском…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="s4-q3">3. He / watch TV / in the evening.</label>
+                <input class="input-text" type="text" id="s4-q3" placeholder="Напиши полное предложение на английском…">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="checkSlide4()">Проверить предложения</button>
+            </div>
+            <p class="feedback-msg" id="s4-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SPELLING RULES -->
+    <section class="section reveal" id="sec-spelling">
+      <div class="section-head">
+        <span class="label">Этап 4 • Правила правописания (Spelling Rules)</span>
+        <h2 class="headline">Как меняется глагол для <strong>he / she / it</strong></h2>
+        <p class="prose">
+          В большинстве случаев мы просто добавляем <strong>-s</strong>, но у некоторых окончаний есть особые правила. Заполни таблицу и проверь себя.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <div style="overflow-x:auto;">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Глагол (Verb)</th>
+                  <th>Форма для He / She / It</th>
+                  <th>Правило</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>get</strong></td>
+                  <td><label class="label" for="sp-get" style="display:none;">get</label><input class="input-text" id="sp-get" data-ans="gets" type="text"></td>
+                  <td><span class="tag">+s</span></td>
+                </tr>
+                <tr>
+                  <td><strong>play</strong></td>
+                  <td><label class="label" for="sp-play" style="display:none;">play</label><input class="input-text" id="sp-play" data-ans="plays" type="text"></td>
+                  <td><span class="tag">+s</span></td>
+                </tr>
+                <tr>
+                  <td><strong>go</strong></td>
+                  <td><label class="label" for="sp-go" style="display:none;">go</label><input class="input-text" id="sp-go" data-ans="goes" type="text"></td>
+                  <td><span class="tag">+es</span></td>
+                </tr>
+                <tr>
+                  <td><strong>watch</strong></td>
+                  <td><label class="label" for="sp-watch" style="display:none;">watch</label><input class="input-text" id="sp-watch" data-ans="watches" type="text"></td>
+                  <td><span class="tag">+es</span></td>
+                </tr>
+                <tr>
+                  <td><strong>study</strong></td>
+                  <td><label class="label" for="sp-study" style="display:none;">study</label><input class="input-text" id="sp-study" data-ans="studies" type="text"></td>
+                  <td><span class="tag">y → ies</span></td>
+                </tr>
+                <tr>
+                  <td><strong>have</strong></td>
+                  <td><label class="label" for="sp-have" style="display:none;">have</label><input class="input-text" id="sp-have" data-ans="has" type="text"></td>
+                  <td><span class="tag tag-blue">исключение</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkSpellingTable()">Проверить таблицу</button>
+          </div>
+          <p class="feedback-msg" id="sp-feedback"></p>
+
+          <div class="rule-panel">
+            <strong>Памятка правописания:</strong>
+            <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem;">
+              <li>Большинство глаголов → <strong>+s</strong>: <em>get → gets, play → plays</em></li>
+              <li>После <strong>-ch, -sh, -ss, -x, -o</strong> → <strong>+es</strong>: <em>go → goes, watch → watches</em></li>
+              <li>Согласная + <strong>-y</strong> → <strong>y → ies</strong>: <em>study → studies</em></li>
+              <li>Исключение: <em>have → <strong>has</strong></em></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Realistic Illustration 5: Notebook with handwritten verbs and green pen -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <rect width="400" height="320" fill="url(#woodOak)"/>
+            <g filter="url(#softShadow)" transform="translate(46,28) rotate(-2)">
+              <rect x="0" y="0" width="290" height="245" rx="8" fill="#ffffff"/>
+              <rect x="0" y="0" width="22" height="245" rx="4" fill="#d8e2ec"/>
+              <!-- Notebook lines -->
+              <g stroke="#dce5ee" stroke-width="1.3">
+                <line x1="36" y1="50" x2="270" y2="50"/><line x1="36" y1="84" x2="270" y2="84"/>
+                <line x1="36" y1="118" x2="270" y2="118"/><line x1="36" y1="152" x2="270" y2="152"/>
+                <line x1="36" y1="186" x2="270" y2="186"/><line x1="36" y1="220" x2="270" y2="220"/>
+              </g>
+              <line x1="55" y1="15" x2="55" y2="232" stroke="#e4a9a4" stroke-width="1.5"/>
+              <text x="70" y="44" font-family="Outfit,sans-serif" font-size="18" fill="#1e2933">get → <tspan fill="#266441" font-weight="600">gets</tspan></text>
+              <text x="70" y="78" font-family="Outfit,sans-serif" font-size="18" fill="#1e2933">watch → <tspan fill="#266441" font-weight="600">watches</tspan></text>
+              <text x="70" y="112" font-family="Outfit,sans-serif" font-size="18" fill="#1e2933">study → <tspan fill="#266441" font-weight="600">studies</tspan></text>
+              <text x="70" y="146" font-family="Outfit,sans-serif" font-size="18" fill="#1e2933">have → <tspan fill="#2d5f85" font-weight="600">has</tspan></text>
+            </g>
+            <!-- Realistic green pen -->
+            <g filter="url(#softShadow)" transform="translate(260,85) rotate(22)">
+              <rect x="0" y="0" width="18" height="170" rx="8" fill="#266441"/>
+              <rect x="3" y="14" width="5" height="110" rx="2" fill="#4aa170" opacity="0.5"/>
+              <polygon points="2,170 16,170 9,192" fill="#d8e2ec"/>
+              <polygon points="7,186 11,186 9,194" fill="#1e2933"/>
+            </g>
+          </svg>
+          <figcaption class="illus-caption">Записи в тетради: зелёным выделены окончания для he / she / it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ADVERBS OF FREQUENCY -->
+    <section class="section reveal" id="sec-adverbs">
+      <div class="section-head">
+        <span class="label">Этап 5 • Наречия частотности (Adverbs of Frequency)</span>
+        <h2 class="headline">Как часто это происходит: <strong>от 0% до 100%</strong></h2>
+        <p class="prose">
+          Расставь слова в правильном порядке от 100% к 0%, а затем поставь наречие на верное место в предложении.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <span class="label">Задание 1: сопоставь проценты и наречие</span>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="adv-100">100% (всегда)</label>
+              <select class="select-input adv-select" id="adv-100" data-ans="always">
+                <option value="">Выбери слово…</option>
+                <option value="always">always</option><option value="usually">usually</option>
+                <option value="often">often</option><option value="sometimes">sometimes</option>
+                <option value="never">never</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-80">80% (обычно)</label>
+              <select class="select-input adv-select" id="adv-80" data-ans="usually">
+                <option value="">Выбери слово…</option>
+                <option value="always">always</option><option value="usually">usually</option>
+                <option value="often">often</option><option value="sometimes">sometimes</option>
+                <option value="never">never</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-60">60% (часто)</label>
+              <select class="select-input adv-select" id="adv-60" data-ans="often">
+                <option value="">Выбери слово…</option>
+                <option value="always">always</option><option value="usually">usually</option>
+                <option value="often">often</option><option value="sometimes">sometimes</option>
+                <option value="never">never</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-30">30% (иногда)</label>
+              <select class="select-input adv-select" id="adv-30" data-ans="sometimes">
+                <option value="">Выбери слово…</option>
+                <option value="always">always</option><option value="usually">usually</option>
+                <option value="often">often</option><option value="sometimes">sometimes</option>
+                <option value="never">never</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-0">0% (никогда)</label>
+              <select class="select-input adv-select" id="adv-0" data-ans="never">
+                <option value="">Выбери слово…</option>
+                <option value="always">always</option><option value="usually">usually</option>
+                <option value="often">often</option><option value="sometimes">sometimes</option>
+                <option value="never">never</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rule-panel">
+            <strong>Куда ставить наречие в предложении:</strong>
+            <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem;">
+              <li><strong>Перед</strong> смысловым глаголом: <em>He <strong>usually</strong> gets up at 7 am.</em></li>
+              <li><strong>После</strong> глагола <em>to be (am / is / are)</em>: <em>He is <strong>always</strong> happy.</em></li>
+            </ul>
+          </div>
+
+          <span class="label">Задание 2: вставь наречие на правильное место</span>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="adv-s1">1. He / gets up at 7 am. (usually)</label>
+              <input class="input-text" id="adv-s1" type="text" placeholder="Например: He usually…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-s2">2. She / is tired. (always)</label>
+              <input class="input-text" id="adv-s2" type="text" placeholder="Внимание на глагол is…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-s3">3. They / go to school by bus. (sometimes)</label>
+              <input class="input-text" id="adv-s3" type="text" placeholder="Напиши предложение…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adv-s4">4. I / eat meat. (never)</label>
+              <input class="input-text" id="adv-s4" type="text" placeholder="Напиши предложение…">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkAdverbs()">Проверить наречия</button>
+          </div>
+          <p class="feedback-msg" id="adv-feedback"></p>
+        </div>
+
+        <!-- Realistic Illustration 6: Calendar with marked days & clock -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <rect width="400" height="320" fill="#eef4fa"/>
+            <rect x="0" y="240" width="400" height="80" fill="url(#woodOak)"/>
+            <!-- Desk Calendar -->
+            <g filter="url(#softShadow)" transform="translate(55,48)">
+              <rect x="0" y="0" width="200" height="210" rx="8" fill="#ffffff"/>
+              <rect x="0" y="0" width="200" height="46" rx="8" fill="#2d5f85"/>
+              <text x="100" y="29" text-anchor="middle" fill="#ffffff" font-family="Outfit,sans-serif" font-weight="600" font-size="16">WEEKLY ROUTINE</text>
+              <!-- Grid of days -->
+              <g font-family="Outfit,sans-serif" font-size="13" fill="#4f606e">
+                <rect x="20" y="68" width="28" height="28" rx="6" fill="#e4f1e8"/><text x="34" y="87" text-anchor="middle" fill="#266441" font-weight="600">M</text>
+                <rect x="56" y="68" width="28" height="28" rx="6" fill="#e4f1e8"/><text x="70" y="87" text-anchor="middle" fill="#266441" font-weight="600">T</text>
+                <rect x="92" y="68" width="28" height="28" rx="6" fill="#e4f1e8"/><text x="106" y="87" text-anchor="middle" fill="#266441" font-weight="600">W</text>
+                <rect x="128" y="68" width="28" height="28" rx="6" fill="#e4f1e8"/><text x="142" y="87" text-anchor="middle" fill="#266441" font-weight="600">T</text>
+                <rect x="164" y="68" width="24" height="28" rx="6" fill="#e4f1e8"/><text x="176" y="87" text-anchor="middle" fill="#266441" font-weight="600">F</text>
+                <circle cx="34" cy="126" r="10" fill="#266441"/><circle cx="70" cy="126" r="10" fill="#266441"/>
+                <circle cx="106" cy="126" r="10" fill="#266441"/><circle cx="142" cy="126" r="10" fill="#e2edf6"/>
+                <circle cx="34" cy="166" r="10" fill="#266441"/><circle cx="70" cy="166" r="10" fill="#e2edf6"/>
+                <circle cx="106" cy="166" r="10" fill="#266441"/>
+              </g>
+            </g>
+            <!-- Wall/Desk Clock beside calendar -->
+            <g filter="url(#softShadow)" transform="translate(235,120)">
+              <circle cx="62" cy="62" r="54" fill="#ffffff" stroke="#2d5f85" stroke-width="6"/>
+              <line x1="62" y1="62" x2="62" y2="28" stroke="#1e2933" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="62" y1="62" x2="90" y2="70" stroke="#266441" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="62" cy="62" r="4.5" fill="#2d5f85"/>
+            </g>
+          </svg>
+          <figcaption class="illus-caption">Календарь с отмеченными днями и часы показывают регулярность действий.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SUMMARY TABLE (PERMANENT REFERENCE) -->
+    <section class="section reveal" id="sec-summary">
+      <div class="section-head">
+        <span class="label">Опорная таблица • Памятка урока (Summary Table)</span>
+        <h2 class="headline"><strong>Итоговая памятка</strong>: Present Simple (Affirmative)</h2>
+        <p class="prose">
+          Эта таблица остаётся открытой внизу страницы на протяжении всего урока (кнопка «Памятка правил» в правом нижнем углу).
+        </p>
+      </div>
+
+      <div class="panel" style="border-left: var(--rule-accent); display:grid; gap:var(--space-md);">
+        <div style="overflow-x:auto;">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Кто? (Who?)</th>
+                <th>Форма глагола</th>
+                <th>Пример (Example)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I / You / We / They</strong></td>
+                <td>глагол без окончания (verb)</td>
+                <td><em>They <strong>go</strong> to school.</em></td>
+              </tr>
+              <tr>
+                <td><strong>He / She / It</strong></td>
+                <td>глагол + <strong>-s / -es</strong></td>
+                <td><em>He <strong>goes</strong> to school.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid">
+          <div class="rule-panel">
+            <span class="label" style="color:var(--secondary);">Правописание (Spelling)</span>
+            <p style="margin:var(--space-xs) 0 0;">
+              <strong>+s</strong> (gets), <strong>+es</strong> (goes, watches), <strong>y → ies</strong> (studies), <strong>have → has</strong>.
+            </p>
+          </div>
+          <div class="rule-panel">
+            <span class="label" style="color:var(--secondary);">Наречия (Adverbs)</span>
+            <p style="margin:var(--space-xs) 0 0;">
+              <em>always, usually, often, sometimes, never</em> — перед глаголом (<em>He usually gets up</em>), но после <em>to be</em> (<em>He is always happy</em>).
+            </p>
+          </div>
+          <div class="rule-panel">
+            <span class="label" style="color:var(--secondary);">Слова времени (Time)</span>
+            <p style="margin:var(--space-xs) 0 0;">
+              <em>at 7 am</em>, <em>in the morning</em>, <em>every day</em>, <em>on Mondays</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 8, 9, 10: READING - TOM'S DAY -->
+    <section class="section reveal" id="sec-reading">
+      <div class="section-head">
+        <span class="label">Этап 6 • Чтение (Reading: Tom's Day)</span>
+        <h2 class="headline">День Тома в Лондоне: <strong>текст и задания</strong></h2>
+        <p class="prose">
+          Прочитай короткий рассказ о Томе. В первом задании отметь слова прямо в тексте, а во втором ответь на пять вопросов.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div style="display:grid; gap:var(--space-lg);">
+          <!-- Tom's Story Interactive Box -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <h3 class="headline">Tom's Day</h3>
+              <span class="tag" id="detective-counter">Найдено: 0 / 3 глаголов с -s • 0 / 1 наречия</span>
+            </div>
+            <p class="label" style="margin-bottom:var(--space-sm);">
+              Задание «Найди слова» (Слайд 10): нажимай на слова в тексте, чтобы найти <strong>3 глагола с окончанием -s</strong> и <strong>1 наречие частотности</strong>.
+            </p>
+            <div class="story-box" id="tom-story">
+              <!-- Populated cleanly via JS -->
+            </div>
+            <p class="feedback-msg info" id="detective-feedback">Кликни по нужному слову в рассказе о Томе.</p>
+          </div>
+
+          <!-- Reading Questions (Slide 9) -->
+          <div class="panel" style="display:grid; gap:var(--space-md);">
+            <h3 class="headline">Вопросы по тексту (Слайд 9)</h3>
+            <p class="prose" style="font-size:0.95rem; color:var(--on-surface-variant);">
+              Ответь на вопросы по-английски (можно кратко или полным предложением) и сравни с образцом.
+            </p>
+            <div style="display:grid; gap:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="rq-1">1. Where does Tom live?</label>
+                <input class="input-text" id="rq-1" type="text" placeholder="He lives in…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rq-2">2. What time does he get up?</label>
+                <input class="input-text" id="rq-2" type="text" placeholder="He gets up at…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rq-3">3. What does he do in the afternoon?</label>
+                <input class="input-text" id="rq-3" type="text" placeholder="He does his homework / plays…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rq-4">4. What does he do in the evening?</label>
+                <input class="input-text" id="rq-4" type="text" placeholder="He watches…">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rq-5">5. What time does he go to bed?</label>
+                <input class="input-text" id="rq-5" type="text" placeholder="He goes to bed at…">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="checkReadingQuestions()">Проверить ответы</button>
+            </div>
+            <p class="feedback-msg" id="rq-feedback"></p>
+          </div>
+        </div>
+
+        <!-- Realistic Illustration 8: Teenage boy Tom having breakfast in bright kitchen -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <rect width="400" height="340" fill="url(#skyDay)"/>
+            <!-- Bright kitchen window -->
+            <rect x="30" y="24" width="150" height="145" rx="6" fill="#ffffff" stroke="#b6c6d4" stroke-width="3"/>
+            <rect x="38" y="32" width="134" height="129" fill="url(#sunGlow)"/>
+            <!-- Kitchen table -->
+            <polygon points="0,220 400,220 400,340 0,340" fill="url(#woodOak)"/>
+            <!-- Teenage boy Tom -->
+            <g transform="translate(155,70)">
+              <circle cx="58" cy="44" r="26" fill="url(#skinWarm)"/>
+              <path d="M32,38 C35,12 82,12 84,38 C74,24 42,24 32,38 Z" fill="#463225"/>
+              <path d="M18,78 L98,78 L110,152 L8,152 Z" fill="url(#blueSweater)"/>
+              <!-- Friendly smile -->
+              <path d="M50,54 Q58,61 66,54" fill="none" stroke="#8a4f36" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <!-- Breakfast plate & orange juice -->
+            <ellipse cx="210" cy="260" rx="54" ry="14" fill="#ffffff" filter="url(#softShadow)"/>
+            <rect x="188" y="246" width="28" height="16" rx="4" fill="#d99a4e"/>
+            <rect x="285" y="218" width="26" height="44" rx="4" fill="#f5a623" opacity="0.9"/>
+            <!-- School backpack nearby -->
+            <g filter="url(#softShadow)" transform="translate(36,210)">
+              <rect x="0" y="0" width="66" height="86" rx="14" fill="#266441"/>
+              <rect x="12" y="38" width="42" height="32" rx="6" fill="#3a8359"/>
+              <path d="M22,0 C22,-14 44,-14 44,0" fill="none" stroke="#1d4d32" stroke-width="6"/>
+            </g>
+          </svg>
+          <figcaption class="illus-caption">Том завтракает на светлой кухне в 7:30 перед школой; рядом его рюкзак.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDES 11 & 12: PRACTICE -->
+    <section class="section reveal" id="sec-practice">
+      <div class="section-head">
+        <span class="label">Этап 7 • Практика (Complete &amp; Find the Mistake)</span>
+        <h2 class="headline"><strong>Закрепляем</strong> материал на практике</h2>
+        <p class="prose">
+          Заполни пропуски в предложениях о Томе, а затем найди и исправь четыре грамматические ошибки.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <!-- Slide 11: Complete the Sentences -->
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <h3 class="headline">1. Заполни пропуски (Слайд 11)</h3>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div>1. Tom <label class="label" for="p11-1" style="display:none;">пропуск 1</label><input class="input-inline" id="p11-1" data-ans="gets" type="text"> (get) up at 7 am.</div>
+            <div>2. He <label class="label" for="p11-2" style="display:none;">пропуск 2</label><input class="input-inline" id="p11-2" data-ans="has" type="text"> (have) breakfast at 7:30.</div>
+            <div>3. He <label class="label" for="p11-3" style="display:none;">пропуск 3</label><input class="input-inline" id="p11-3" data-ans="goes" type="text"> (go) to school at 8 am.</div>
+            <div>4. He <label class="label" for="p11-4" style="display:none;">пропуск 4</label><input class="input-inline" id="p11-4" data-ans="does" type="text"> (do) his homework in the afternoon.</div>
+            <div>5. He <label class="label" for="p11-5" style="display:none;">пропуск 5</label><input class="input-inline" id="p11-5" data-ans="watches" type="text"> (watch) TV in the evening.</div>
+            <div>6. He <label class="label" for="p11-6" style="display:none;">пропуск 6</label><input class="input-inline" id="p11-6" data-ans="goes" type="text"> (go) to bed at 10 pm.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkPractice11()">Проверить пропуски</button>
+          </div>
+          <p class="feedback-msg" id="p11-feedback"></p>
+        </div>
+
+        <!-- Slide 12: Find the Mistake -->
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <h3 class="headline">2. Исправь ошибку (Слайд 12)</h3>
+          <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">
+            Напиши правильную форму глагола с ошибкой (одно слово) или всё исправленное предложение.
+          </p>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="m12-1">1. Tom <span style="text-decoration:underline; text-decoration-color:var(--error);">get</span> up at 7 am.</label>
+              <input class="input-text" id="m12-1" data-ans="gets" data-full="tom gets up at 7 am" type="text" placeholder="Правильное слово…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="m12-2">2. He <span style="text-decoration:underline; text-decoration-color:var(--error);">have</span> breakfast at 7:30.</label>
+              <input class="input-text" id="m12-2" data-ans="has" data-full="he has breakfast at 7:30" type="text" placeholder="Правильное слово…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="m12-3">3. He <span style="text-decoration:underline; text-decoration-color:var(--error);">go</span> to school at 8 am.</label>
+              <input class="input-text" id="m12-3" data-ans="goes" data-full="he goes to school at 8 am" type="text" placeholder="Правильное слово…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="m12-4">4. He <span style="text-decoration:underline; text-decoration-color:var(--error);">watch</span> TV in the evening.</label>
+              <input class="input-text" id="m12-4" data-ans="watches" data-full="he watches tv in the evening" type="text" placeholder="Правильное слово…">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkMistakes12()">Проверить исправления</button>
+          </div>
+          <p class="feedback-msg" id="m12-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 13 & 14: SPEAKING & REFLECTION -->
+    <section class="section reveal" id="sec-speaking">
+      <div class="section-head">
+        <span class="label">Этап 8 • Говорение и рефлексия (My Day &amp; Reflection)</span>
+        <h2 class="headline"><strong>Расскажи о своём дне</strong> и подведи итоги</h2>
+        <p class="prose">
+          Заполни план своего дня, чтобы получился готовый устный рассказ на английском языке, а затем ответь на три вопроса рефлексии.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display:grid; gap:var(--space-md);">
+          <h3 class="headline">План рассказа «My Day» (Слайд 13)</h3>
+          <div class="rule-panel">
+            <span class="label" style="color:var(--secondary);">Глаголы-помощники:</span>
+            <p style="margin:var(--space-xs) 0 0;"><em>get up, have, go, do, watch, play, read, go to bed</em></p>
+          </div>
+
+          <div style="display:grid; gap:var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="my-t1">1. I get up at ___ (во сколько ты просыпаешься?)</label>
+              <input class="input-text" id="my-t1" type="text" value="7 am" oninput="buildMyDayStory()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="my-t2">2. I have breakfast at ___ (время завтрака)</label>
+              <input class="input-text" id="my-t2" type="text" value="7:30" oninput="buildMyDayStory()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="my-t3">3. I go to school at ___ (когда выходишь в школу?)</label>
+              <input class="input-text" id="my-t3" type="text" value="8 am" oninput="buildMyDayStory()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="my-evening">4. In the evening, I ___ (что делаешь вечером?)</label>
+              <input class="input-text" id="my-evening" type="text" value="watch TV and read a book" oninput="buildMyDayStory()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="my-t4">5. I go to bed at ___ (во сколько ложишься спать?)</label>
+              <input class="input-text" id="my-t4" type="text" value="10 pm" oninput="buildMyDayStory()">
+            </div>
+          </div>
+
+          <div class="panel" style="background:var(--primary-container); border-color:var(--primary);">
+            <span class="label" style="color:var(--on-primary-container);">Твой готовый рассказ для чтения вслух:</span>
+            <p id="my-day-preview" style="font-size:1.1rem; font-weight:500; color:var(--on-primary-container); margin:var(--space-xs) 0 0;"></p>
+          </div>
+
+          <!-- Slide 14: Reflection -->
+          <div style="border-top:var(--hairline); padding-top:var(--space-md); display:grid; gap:var(--space-sm);">
+            <h3 class="headline">Рефлексия урока (Слайд 14)</h3>
+            <div class="field-group">
+              <label class="field-label" for="ref-easy">1. Что сегодня было лёгким? (What was easy today?)</label>
+              <textarea class="textarea-input" id="ref-easy" oninput="saveAllState()" placeholder="Например: слова про утро и таблица…"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ref-hard">2. Что показалось сложным? (What was difficult today?)</label>
+              <textarea class="textarea-input" id="ref-hard" oninput="saveAllState()" placeholder="Например: правило y → ies…"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ref-next">3. Что хочешь потренировать в следующий раз? (What do you want to practise next time?)</label>
+              <textarea class="textarea-input" id="ref-next" oninput="saveAllState()" placeholder="Например: составлять предложения с наречиями…"></textarea>
+            </div>
+
+            <div class="btn-row" style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-green" onclick="exportSummary()">Скачать конспект урока (.txt)</button>
+              <button type="button" class="btn" id="reset-all-btn" onclick="resetEverything(this)">Сбросить весь прогресс</button>
+            </div>
+            <p class="feedback-msg ok" id="export-feedback"></p>
+          </div>
+        </div>
+
+        <!-- Realistic Illustration 9: Student at desk with timetable & clock -->
+        <figure class="illus-frame" style="margin:0;">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <rect width="400" height="340" fill="url(#skyDay)"/>
+            <rect x="0" y="230" width="400" height="110" fill="url(#woodOak)"/>
+            <!-- Timetable board on wall -->
+            <rect x="40" y="34" width="150" height="125" rx="6" fill="#ffffff" stroke="#b6c6d4" stroke-width="2" filter="url(#softShadow)"/>
+            <rect x="40" y="34" width="150" height="28" rx="6" fill="#266441"/>
+            <text x="115" y="53" text-anchor="middle" fill="#ffffff" font-family="Outfit,sans-serif" font-size="13" font-weight="600">MY TIMETABLE</text>
+            <g stroke="#d8e2ec" stroke-width="2">
+              <line x1="56" y1="82" x2="174" y2="82"/><line x1="56" y1="106" x2="174" y2="106"/><line x1="56" y1="130" x2="174" y2="130"/>
+            </g>
+            <!-- Clock -->
+            <circle cx="308" cy="76" r="36" fill="#ffffff" stroke="#2d5f85" stroke-width="4" filter="url(#softShadow)"/>
+            <line x1="308" y1="76" x2="308" y2="52" stroke="#1e2933" stroke-width="3" stroke-linecap="round"/>
+            <line x1="308" y1="76" x2="326" y2="86" stroke="#266441" stroke-width="3" stroke-linecap="round"/>
+            <!-- Thoughtful smiling student -->
+            <g transform="translate(155,105)">
+              <circle cx="62" cy="44" r="26" fill="url(#skinWarm)"/>
+              <path d="M36,38 C39,12 85,12 88,38 C78,24 46,24 36,38 Z" fill="#3a2c22"/>
+              <path d="M20,78 L104,78 L114,148 L10,148 Z" fill="url(#blueSweater)"/>
+            </g>
+            <!-- Open diary on desk -->
+            <rect x="135" y="255" width="160" height="58" rx="4" fill="#ffffff" filter="url(#softShadow)"/>
+            <line x1="215" y1="255" x2="215" y2="313" stroke="#b6c6d4" stroke-width="2"/>
+          </svg>
+          <figcaption class="illus-caption">Расписание дня и дневник помогают свободно рассказать о своих привычках.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer style="border-top:var(--hairline); padding:var(--space-lg) 0 var(--space-3xl); color:var(--on-surface-variant); font-size:var(--label-size);">
+      Материал построен на основе поурочного плана «Захар 18.12: Present Simple (Affirmative) &amp; Daily Routine». Все иллюстрации созданы векторно без внешних запросов.
+    </footer>
+  </main>
+
+  <!-- Persistent Floating Reference Button & Drawer (Slide 7/9 requirement) -->
+  <button type="button" class="floating-memo-btn" id="memo-toggle-btn" onclick="toggleMemo()">
+    Памятка Present Simple
+  </button>
+  <aside class="memo-drawer" id="memo-drawer" aria-label="Постоянная памятка Present Simple">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+      <strong style="color:var(--secondary); font-family:var(--font-headline);">Памятка правил (Present Simple)</strong>
+      <button type="button" class="btn" style="min-height:36px; padding:4px 12px;" onclick="toggleMemo()">Закрыть</button>
+    </div>
+    <ul style="margin:0; padding-left:1.15rem; font-size:0.92rem; display:grid; gap:6px;">
+      <li><strong>I / You / We / They</strong> → глагол без <strong>-s</strong> (<em>They go</em>).</li>
+      <li><strong>He / She / It</strong> → глагол + <strong>-s / -es</strong> (<em>He gets up, She goes</em>).</li>
+      <li><strong>Правописание:</strong> +s (<em>plays</em>), -ch/-sh/-ss/-x/-o → +es (<em>watches</em>), согл.+y → <em>ies</em> (<em>studies</em>), <em>have → has</em>.</li>
+      <li><strong>Наречия (always, usually, often, sometimes, never):</strong> до глагола (<em>He usually gets up</em>), но после <em>is/am/are</em> (<em>He is always happy</em>).</li>
+    </ul>
+  </aside>
+
+  <api-shim></api-shim>
+
+  <script>
+    const appState = {
+      warmupMatches: {},
+      pronounBuckets: { 1: [], 2: [] },
+      completedBlocks: {},
+      detectiveFound: [],
+      inputs: {}
+    };
+
+    let selectedSceneEl = null;
+    let selectedPronounEl = null;
+
+    const tomTokens = [
+      { text: `Tom`, type: `none` }, { text: `is`, type: `none` }, { text: `a`, type: `none` },
+      { text: `student.`, type: `none` }, { text: `He`, type: `none` }, { text: `lives`, type: `verb` },
+      { text: `in`, type: `none` }, { text: `London.`, type: `none` }, { text: `He`, type: `none` },
+      { text: `gets`, type: `verb` }, { text: `up`, type: `none` }, { text: `at`, type: `none` },
+      { text: `7`, type: `none` }, { text: `am.`, type: `none` }, { text: `He`, type: `none` },
+      { text: `has`, type: `verb` }, { text: `breakfast`, type: `none` }, { text: `at`, type: `none` },
+      { text: `7:30.`, type: `none` }, { text: `He`, type: `none` }, { text: `goes`, type: `verb` },
+      { text: `to`, type: `none` }, { text: `school`, type: `none` }, { text: `at`, type: `none` },
+      { text: `8`, type: `none` }, { text: `am.`, type: `none` }, { text: `He`, type: `none` },
+      { text: `likes`, type: `verb` }, { text: `school.`, type: `none` },
+      { text: `In`, type: `none` }, { text: `the`, type: `none` }, { text: `afternoon,`, type: `none` },
+      { text: `Tom`, type: `none` }, { text: `does`, type: `verb` }, { text: `his`, type: `none` },
+      { text: `homework.`, type: `none` }, { text: `He`, type: `none` }, { text: `plays`, type: `verb` },
+      { text: `football`, type: `none` }, { text: `with`, type: `none` }, { text: `his`, type: `none` },
+      { text: `friends.`, type: `none` }, { text: `In`, type: `none` }, { text: `the`, type: `none` },
+      { text: `evening,`, type: `none` }, { text: `he`, type: `none` }, { text: `watches`, type: `verb` },
+      { text: `TV.`, type: `none` }, { text: `He`, type: `none` }, { text: `goes`, type: `verb` },
+      { text: `to`, type: `none` }, { text: `bed`, type: `none` }, { text: `at`, type: `none` },
+      { text: `10`, type: `none` }, { text: `pm.`, type: `none` }, { text: `He`, type: `none` },
+      { text: `usually`, type: `adv` }, { text: `reads`, type: `verb` }, { text: `a`, type: `none` },
+      { text: `book`, type: `none` }, { text: `before`, type: `none` }, { text: `bed.`, type: `none` }
+    ];
+
+    function renderTomStory() {
+      const box = document.getElementById(`tom-story`);
+      if (!box) return;
+      box.innerHTML = ``;
+      tomTokens.forEach((tok, idx) => {
+        const span = document.createElement(`span`);
+        span.className = `story-word`;
+        span.textContent = tok.text;
+        span.tabIndex = 0;
+        if (appState.detectiveFound.includes(idx)) {
+          span.classList.add(tok.type === `adv` ? `found-adv` : `found-verb`);
+        }
+        span.onclick = function() { handleStoryWordClick(idx, span); };
+        span.onkeydown = function(e) {
+          if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); handleStoryWordClick(idx, span); }
+        };
+        box.appendChild(span);
+        box.appendChild(document.createTextNode(` `));
+      });
+      updateDetectiveCounter();
+    }
+
+    function handleStoryWordClick(idx, span) {
+      const tok = tomTokens[idx];
+      const fb = document.getElementById(`detective-feedback`);
+      if (tok.type === `none`) {
+        span.classList.add(`wrong-word`);
+        setTimeout(() => span.classList.remove(`wrong-word`), 450);
+        if (fb) { fb.className = `feedback-msg err`; fb.textContent = `Слово «${tok.text}» не подходит. Ищи глаголы действия с -s/-es или слово «usually».`; }
+        return;
+      }
+      if (!appState.detectiveFound.includes(idx)) {
+        appState.detectiveFound.push(idx);
+        span.classList.add(tok.type === `adv` ? `found-adv` : `found-verb`);
+        if (fb) {
+          fb.className = `feedback-msg ok`;
+          fb.textContent = tok.type === `adv`
+            ? `Отлично! «${tok.text}» — это наречие частотности (обычно).`
+            : `Верно! «${tok.text}» — это глагол в форме he/she/it.`;
+        }
+        updateDetectiveCounter();
+        saveAllState();
+      }
+    }
+
+    function updateDetectiveCounter() {
+      let verbs = 0;
+      let advs = 0;
+      appState.detectiveFound.forEach(idx => {
+        if (tomTokens[idx] && tomTokens[idx].type === `verb`) verbs++;
+        if (tomTokens[idx] && tomTokens[idx].type === `adv`) advs++;
+      });
+      const el = document.getElementById(`detective-counter`);
+      if (el) el.textContent = `Найдено: ${Math.min(verbs, 3)} / 3 глаголов с -s • ${Math.min(advs, 1)} / 1 наречия`;
+      if (verbs >= 3 && advs >= 1) markBlockComplete(`detective`);
+    }
+
+    /* Warmup matching */
+    function selectScene(card) {
+      document.querySelectorAll(`.scene-card`).forEach(c => c.classList.remove(`is-selected`));
+      card.classList.add(`is-selected`);
+      selectedSceneEl = card;
+      const fb = document.getElementById(`warmup-feedback`);
+      if (fb) {
+        fb.className = `feedback-msg info`;
+        fb.textContent = `Картинка выбрана! Теперь нажми на подходящее английское выражение внизу.`;
+      }
+    }
+
+    function chooseWord(btn) {
+      const fb = document.getElementById(`warmup-feedback`);
+      if (!selectedSceneEl) {
+        if (fb) { fb.className = `feedback-msg err`; fb.textContent = `Сначала нажми на любую из шести иллюстраций сверху.`; }
+        return;
+      }
+      const target = selectedSceneEl.getAttribute(`data-scene`);
+      const word = btn.getAttribute(`data-word`);
+      if (target === word) {
+        appState.warmupMatches[target] = true;
+        selectedSceneEl.classList.remove(`is-selected`);
+        selectedSceneEl.classList.add(`is-matched`);
+        const badge = selectedSceneEl.querySelector(`[data-badge]`);
+        if (badge) { badge.textContent = word; badge.className = `tag`; }
+        btn.classList.add(`is-used`);
+        selectedSceneEl = null;
+        if (fb) { fb.className = `feedback-msg ok`; fb.textContent = `Верно! «${word}» подходит к этой иллюстрации.`; }
+        updateWarmupStatus();
+        saveAllState();
+      } else {
+        if (fb) { fb.className = `feedback-msg err`; fb.textContent = `Не совсем: «${word}» обозначает другое действие. Попробуй ещё раз!`; }
+      }
+    }
+
+    function updateWarmupStatus() {
+      const count = Object.keys(appState.warmupMatches).length;
+      const st = document.getElementById(`warmup-status`);
+      if (st) st.textContent = `Выбери картинку и подбери к ней фразу (найдено: ${count} из 6)`;
+      if (count === 6) markBlockComplete(`warmup`);
+    }
+
+    function resetWarmup() {
+      appState.warmupMatches = {};
+      selectedSceneEl = null;
+      document.querySelectorAll(`.scene-card`).forEach(c => {
+        c.classList.remove(`is-selected`, `is-matched`);
+        const b = c.querySelector(`[data-badge]`);
+        if (b) { b.textContent = `Выбрать`; b.className = `tag tag-blue`; }
+      });
+      document.querySelectorAll(`#warmup-words .word-chip`).forEach(w => w.classList.remove(`is-used`));
+      updateWarmupStatus();
+      const fb = document.getElementById(`warmup-feedback`);
+      if (fb) { fb.className = `feedback-msg info`; fb.textContent = `Нажми на любую картинку сверху, чтобы подобрать для неё выражение.`; }
+      saveAllState();
+    }
+
+    /* Slide 3 Pronoun Sorter */
+    const group1Set = new Set([`I`, `you`, `we`, `they`]);
+    function selectPronoun(btn) {
+      document.querySelectorAll(`.pronoun-btn`).forEach(b => b.classList.remove(`is-active`));
+      btn.classList.add(`is-active`);
+      selectedPronounEl = btn;
+    }
+
+    function placePronoun(groupNum) {
+      const fb = document.getElementById(`pronoun-feedback`);
+      if (!selectedPronounEl) {
+        if (fb) { fb.className = `feedback-msg err`; fb.textContent = `Сначала нажми на местоимение сверху.`; }
+        return;
+      }
+      const p = selectedPronounEl.getAttribute(`data-pronoun`);
+      const isG1 = group1Set.has(p);
+      if ((groupNum === 1 && isG1) || (groupNum === 2 && !isG1)) {
+        if (!appState.pronounBuckets[groupNum].includes(p)) {
+          appState.pronounBuckets[groupNum].push(p);
+        }
+        selectedPronounEl.style.display = `none`;
+        selectedPronounEl.classList.remove(`is-active`);
+        selectedPronounEl = null;
+        renderBuckets();
+        if (fb) { fb.className = `feedback-msg ok`; fb.textContent = `Правильно! Местоимение «${p}» относится к группе ${groupNum}.`; }
+        if (appState.pronounBuckets[1].length + appState.pronounBuckets[2].length === 7) {
+          markBlockComplete(`pronouns`);
+        }
+        saveAllState();
+      } else {
+        if (fb) { fb.className = `feedback-msg err`; fb.textContent = `Подумай ещё: относится ли «${p}» к этой группе?`; }
+      }
+    }
+
+    function renderBuckets() {
+      [1, 2].forEach(num => {
+        const box = document.getElementById(`bucket-${num}`);
+        if (!box) return;
+        box.innerHTML = ``;
+        appState.pronounBuckets[num].forEach(p => {
+          const span = document.createElement(`span`);
+          span.className = num === 1 ? `tag tag-blue` : `tag`;
+          span.textContent = p;
+          box.appendChild(span);
+          const btn = document.querySelector(`.pronoun-btn[data-pronoun="${p}"]`);
+          if (btn) btn.style.display = `none`;
+        });
+      });
+    }
+
+    function checkGroup1() {
+      const answers = { 'g1-q1': `get`, 'g1-q2': `gets`, 'g1-q3': `go`, 'g1-q4': `goes` };
+      let ok = 0;
+      Object.keys(answers).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-correct`, `is-error`);
+        if (el.value === answers[id]) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`g1-feedback`);
+      if (fb) {
+        fb.className = ok === 4 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 4
+          ? `Отлично! Все 4 формы верны.`
+          : `Верно ${ok} из 4. Помни: для he / she / it к глаголу добавляется -s / -es.`;
+      }
+      if (ok === 4) markBlockComplete(`g1`);
+      saveAllState();
+    }
+
+    /* Slide 4 Step Builder */
+    const verbInflections = {
+      'get up': `gets up`,
+      'have breakfast': `has breakfast`,
+      'go to school': `goes to school`,
+      'watch TV': `watches TV`
+    };
+    function updateStepBuilder() {
+      const who = document.getElementById(`step-who`);
+      const verb = document.getElementById(`step-verb`);
+      const time = document.getElementById(`step-time`);
+      const out = document.getElementById(`builder-output`);
+      if (!who || !verb || !time || !out) return;
+      const isThird = who.value === `He` || who.value === `She`;
+      const vForm = isThird ? verbInflections[verb.value] : verb.value;
+      out.textContent = `${who.value} ${vForm} ${time.value}.`;
+    }
+
+    function normStr(s) {
+      return (s || ``).trim().toLowerCase().replace(/[.!?]+$/, ``).replace(/\s+/g, ` `);
+    }
+
+    function checkSlide4() {
+      const targets = {
+        's4-q1': `she has breakfast at 8 am`,
+        's4-q2': `they go to school every day`,
+        's4-q3': `he watches tv in the evening`
+      };
+      let ok = 0;
+      Object.keys(targets).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-correct`, `is-error`);
+        if (normStr(el.value) === targets[id]) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`s4-feedback`);
+      if (fb) {
+        fb.className = ok === 3 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 3
+          ? `Прекрасно! Все три предложения собраны верно.`
+          : `Правильно ${ok} из 3. Проверь форму глагола (has, go, watches) и порядок слов.`;
+      }
+      if (ok === 3) markBlockComplete(`steps`);
+      saveAllState();
+    }
+
+    /* Slide 5 Spelling */
+    function checkSpellingTable() {
+      const ids = [`sp-get`, `sp-play`, `sp-go`, `sp-watch`, `sp-study`, `sp-have`];
+      let ok = 0;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ans = el.getAttribute(`data-ans`);
+        el.classList.remove(`is-correct`, `is-error`);
+        if (normStr(el.value) === ans) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`sp-feedback`);
+      if (fb) {
+        fb.className = ok === 6 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 6
+          ? `Безупречно! Все 6 форм написаны без ошибок.`
+          : `Верно ${ok} из 6. Обрати внимание на study → studies и have → has.`;
+      }
+      if (ok === 6) markBlockComplete(`spelling`);
+      saveAllState();
+    }
+
+    /* Slide 6 Adverbs */
+    function checkAdverbs() {
+      let ok = 0;
+      document.querySelectorAll(`.adv-select`).forEach(sel => {
+        sel.classList.remove(`is-correct`, `is-error`);
+        if (sel.value === sel.getAttribute(`data-ans`)) {
+          sel.classList.add(`is-correct`);
+          ok++;
+        } else {
+          sel.classList.add(`is-error`);
+        }
+      });
+      const sentTargets = {
+        'adv-s1': `he usually gets up at 7 am`,
+        'adv-s2': `she is always tired`,
+        'adv-s3': `they sometimes go to school by bus`,
+        'adv-s4': `i never eat meat`
+      };
+      Object.keys(sentTargets).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-correct`, `is-error`);
+        if (normStr(el.value) === sentTargets[id]) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`adv-feedback`);
+      if (fb) {
+        fb.className = ok === 9 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 9
+          ? `Отлично! И шкала частотности, и место наречия в предложении верны.`
+          : `Верно ${ok} из 9. Помни: наречие ставится ПОСЛЕ «is» (She is always tired).`;
+      }
+      if (ok === 9) markBlockComplete(`adverbs`);
+      saveAllState();
+    }
+
+    /* Slide 9 Reading Questions */
+    function checkReadingQuestions() {
+      const checks = [
+        { id: `rq-1`, keys: [`london`] },
+        { id: `rq-2`, keys: [`7`, `seven`] },
+        { id: `rq-3`, keys: [`homework`, `football`] },
+        { id: `rq-4`, keys: [`tv`, `book`, `read`] },
+        { id: `rq-5`, keys: [`10`, `ten`] }
+      ];
+      let ok = 0;
+      checks.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        const val = normStr(el.value);
+        el.classList.remove(`is-correct`, `is-error`);
+        if (item.keys.some(k => val.includes(k))) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`rq-feedback`);
+      if (fb) {
+        fb.className = ok === 5 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 5
+          ? `Все 5 ответов найдены верно! (London, 7 am, homework/football, TV/reads, 10 pm)`
+          : `Найдено ${ok} из 5 точных деталей. Перечитай текст про Тома ещё раз.`;
+      }
+      if (ok === 5) markBlockComplete(`reading`);
+      saveAllState();
+    }
+
+    /* Slide 11 Practice */
+    function checkPractice11() {
+      const ids = [`p11-1`, `p11-2`, `p11-3`, `p11-4`, `p11-5`, `p11-6`];
+      let ok = 0;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove(`is-correct`, `is-error`);
+        if (normStr(el.value) === el.getAttribute(`data-ans`)) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`p11-feedback`);
+      if (fb) {
+        fb.className = ok === 6 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 6
+          ? `Супер! Все 6 глаголов раскрыты правильно.`
+          : `Верно ${ok} из 6. Вспомни правила для he: gets, has, goes, does, watches.`;
+      }
+      if (ok === 6) markBlockComplete(`practice11`);
+      saveAllState();
+    }
+
+    /* Slide 12 Mistakes */
+    function checkMistakes12() {
+      const ids = [`m12-1`, `m12-2`, `m12-3`, `m12-4`];
+      let ok = 0;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = normStr(el.value);
+        const w = el.getAttribute(`data-ans`);
+        const full = el.getAttribute(`data-full`);
+        el.classList.remove(`is-correct`, `is-error`);
+        if (val === w || val === full) {
+          el.classList.add(`is-correct`);
+          ok++;
+        } else {
+          el.classList.add(`is-error`);
+        }
+      });
+      const fb = document.getElementById(`m12-feedback`);
+      if (fb) {
+        fb.className = ok === 4 ? `feedback-msg ok` : `feedback-msg err`;
+        fb.textContent = ok === 4
+          ? `Все 4 ошибки исправлены верно!`
+          : `Исправлено ${ok} из 4. Для Tom / He нужно окончание -s / -es или форма has.`;
+      }
+      if (ok === 4) markBlockComplete(`mistakes12`);
+      saveAllState();
+    }
+
+    /* Slide 13 Speaking Builder */
+    function buildMyDayStory() {
+      const t1 = (document.getElementById(`my-t1`) || {}).value || `7 am`;
+      const t2 = (document.getElementById(`my-t2`) || {}).value || `7:30`;
+      const t3 = (document.getElementById(`my-t3`) || {}).value || `8 am`;
+      const ev = (document.getElementById(`my-evening`) || {}).value || `watch TV`;
+      const t4 = (document.getElementById(`my-t4`) || {}).value || `10 pm`;
+      const out = document.getElementById(`my-day-preview`);
+      if (out) {
+        out.textContent = `I get up at ${t1}. I have breakfast at ${t2}. I go to school at ${t3}. In the evening, I ${ev}. I go to bed at ${t4}.`;
+      }
+      saveAllState();
+    }
+
+    /* Progress tracking */
+    function markBlockComplete(key) {
+      appState.completedBlocks[key] = true;
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = 8;
+      const done = Math.min(Object.keys(appState.completedBlocks).length, total);
+      const fill = document.getElementById(`progress-fill`);
+      const text = document.getElementById(`progress-text`);
+      if (fill) fill.style.width = `${Math.round((done / total) * 100)}%`;
+      if (text) text.textContent = `Выполнено: ${done} из ${total} блоков`;
+    }
+
+    /* Floating Reference Drawer */
+    function toggleMemo() {
+      const drawer = document.getElementById(`memo-drawer`);
+      if (drawer) drawer.classList.toggle(`is-open`);
+    }
+
+    /* Export & Reset */
+    function exportSummary() {
+      const preview = (document.getElementById(`my-day-preview`) || {}).textContent || ``;
+      const easy = (document.getElementById(`ref-easy`) || {}).value || `—`;
+      const hard = (document.getElementById(`ref-hard`) || {}).value || `—`;
+      const next = (document.getElementById(`ref-next`) || {}).value || `—`;
+      const txt = [
+        `Конспект урока: Present Simple & Daily Routine`,
+        `==============================================`,
+        ``,
+        `Мой рассказ (My Day):`,
+        preview,
+        ``,
+        `Рефлексия:`,
+        `1. Что было лёгким: ${easy}`,
+        `2. Что было сложным: ${hard}`,
+        `3. Что потренировать: ${next}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `present_simple_lesson_notes.txt`
+        });
+      }
+      const fb = document.getElementById(`export-feedback`);
+      if (fb) fb.textContent = `Конспект урока сформирован и отправлен на скачивание.`;
+    }
+
+    function resetEverything(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажми ещё раз для сброса`;
+        setTimeout(() => {
+          btn.dataset.armed = `false`;
+          btn.textContent = `Сбросить весь прогресс`;
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить весь прогресс`;
+      appState.warmupMatches = {};
+      appState.pronounBuckets = { 1: [], 2: [] };
+      appState.completedBlocks = {};
+      appState.detectiveFound = [];
+      appState.inputs = {};
+
+      document.querySelectorAll(`input[type="text"], textarea`).forEach(el => {
+        if (!el.id.startsWith(`my-`)) el.value = ``;
+        el.classList.remove(`is-correct`, `is-error`);
+      });
+      document.querySelectorAll(`select`).forEach(el => {
+        if (!el.id.startsWith(`step-`)) el.value = ``;
+        el.classList.remove(`is-correct`, `is-error`);
+      });
+      document.querySelectorAll(`.pronoun-btn`).forEach(b => { b.style.display = ``; b.classList.remove(`is-active`); });
+      renderBuckets();
+      resetWarmup();
+      renderTomStory();
+      updateProgressUI();
+      saveAllState();
+    }
+
+    /* State Persistence via notebookAppApi */
+    const persistedInputIds = [
+      `g1-q1`, `g1-q2`, `g1-q3`, `g1-q4`,
+      `s4-q1`, `s4-q2`, `s4-q3`,
+      `sp-get`, `sp-play`, `sp-go`, `sp-watch`, `sp-study`, `sp-have`,
+      `adv-100`, `adv-80`, `adv-60`, `adv-30`, `adv-0`,
+      `adv-s1`, `adv-s2`, `adv-s3`, `adv-s4`,
+      `rq-1`, `rq-2`, `rq-3`, `rq-4`, `rq-5`,
+      `p11-1`, `p11-2`, `p11-3`, `p11-4`, `p11-5`, `p11-6`,
+      `m12-1`, `m12-2`, `m12-3`, `m12-4`,
+      `my-t1`, `my-t2`, `my-t3`, `my-evening`, `my-t4`,
+      `ref-easy`, `ref-hard`, `ref-next`
+    ];
+
+    async function saveAllState() {
+      persistedInputIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) appState.inputs[id] = el.value;
+      });
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) { /* ignore transient errors */ }
+      }
+    }
+
+    async function restoreAllState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.warmupMatches) appState.warmupMatches = saved.warmupMatches;
+            if (saved.pronounBuckets) appState.pronounBuckets = saved.pronounBuckets;
+            if (saved.completedBlocks) appState.completedBlocks = saved.completedBlocks;
+            if (Array.isArray(saved.detectiveFound)) appState.detectiveFound = saved.detectiveFound;
+            if (saved.inputs) {
+              Object.keys(saved.inputs).forEach(id => {
+                const el = document.getElementById(id);
+                if (el && saved.inputs[id] !== undefined) el.value = saved.inputs[id];
+              });
+            }
+            Object.keys(appState.warmupMatches).forEach(scene => {
+              const card = document.querySelector(`.scene-card[data-scene="${scene}"]`);
+              const chip = document.querySelector(`.word-chip[data-word="${scene}"]`);
+              if (card) {
+                card.classList.add(`is-matched`);
+                const badge = card.querySelector(`[data-badge]`);
+                if (badge) { badge.textContent = scene; badge.className = `tag`; }
+              }
+              if (chip) chip.classList.add(`is-used`);
+            });
+            renderBuckets();
+          }
+        } catch (e) { /* ignore */ }
+      }
+      renderTomStory();
+      updateWarmupStatus();
+      updateProgressUI();
+      updateStepBuilder();
+      buildMyDayStory();
+    }
+
+    /* Scroll reveal observer */
+    function initRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      initRevealObserver();
+      await restoreAllState();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
